@@ -1,0 +1,39 @@
+
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cake</title>
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at bottom,#1b2d5a,#050814 70%);font-family:Georgia,serif;color:#fff}
+.wrap{height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{font-weight:400;letter-spacing:3px;color:#f5e9b8;text-shadow:0 0 20px rgba(255,220,120,.6);animation:f 2s}
+p{opacity:.9}
+.cake{position:relative;width:260px;height:180px;margin:30px 0}
+.layer{position:absolute;left:20px;width:220px;border-radius:18px;background:linear-gradient(#f6e7d0,#e9d0ae);box-shadow:0 0 30px rgba(255,230,180,.2)}
+.l1{bottom:0;height:70px}.l2{bottom:60px;height:55px;width:180px;left:40px}.l3{bottom:108px;height:40px;width:140px;left:60px}
+.icing{position:absolute;background:#fff7ef;border-radius:20px}
+.i1{bottom:65px;left:20px;width:220px;height:12px}.i2{bottom:113px;left:40px;width:180px;height:10px}.i3{bottom:146px;left:60px;width:140px;height:8px}
+.candle{position:absolute;left:124px;bottom:148px;width:12px;height:42px;background:repeating-linear-gradient(45deg,#f6f6f6,#f6f6f6 6px,#d7d7ff 6px,#d7d7ff 12px)}
+.flame{position:absolute;left:118px;bottom:188px;width:24px;height:34px;background:radial-gradient(circle at 50% 30%,#fff9b0,#ffd84d 45%,#ff8c00 75%,transparent 76%);border-radius:50% 50% 50% 50%;filter:blur(.2px);box-shadow:0 0 35px #ffd54a;animation:flicker .12s infinite alternate;cursor:pointer}
+.hidden{opacity:0;transform:scale(.4);transition:.6s}
+.show{opacity:1;transform:scale(1)}
+button{margin-top:24px;padding:14px 34px;border-radius:30px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;backdrop-filter:blur(6px);cursor:pointer}
+@keyframes flicker{from{transform:translateY(0) scale(1)}to{transform:translateY(-1px) scale(1.05)}}
+@keyframes f{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+</style></head>
+<body><div class="wrap">
+<h1>Make a Wish</h1>
+<p>Click the candle flame to blow it out.</p>
+<div id="cake" class="cake hidden">
+<div class="layer l1"></div><div class="icing i1"></div>
+<div class="layer l2"></div><div class="icing i2"></div>
+<div class="layer l3"></div><div class="icing i3"></div>
+<div class="candle"></div><div id="flame" class="flame"></div>
+</div>
+<button id="letter" style="display:none">Read This Letter</button>
+</div>
+<script>
+setTimeout(()=>cake.classList.add('show'),500);
+flame.onclick=()=>{
+flame.animate([{opacity:1},{opacity:0}],{duration:400,fill:'forwards'});
+setTimeout(()=>{flame.remove();document.getElementById('letter').style.display='inline-block';},420);
+}
+</script></body></html>
