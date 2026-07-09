@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rishit</title>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Cormorant+Garamond:wght@500&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#020816}
+canvas{position:fixed;inset:0}
+body{display:flex;justify-content:center;align-items:center;font-family:'Cinzel',serif}
+.overlay{position:relative;z-index:2;text-align:center}
+.small{font:400 40px 'Cormorant Garamond',serif;color:#f3e6b3;letter-spacing:6px;opacity:0;animation:f 2s .5s forwards;text-shadow:0 0 18px rgba(255,215,120,.5)}
+.big{font:600 92px 'Cinzel',serif;color:#d8b24c;letter-spacing:10px;opacity:0;animation:f 2s 1.5s forwards;text-shadow:0 0 12px rgba(255,215,120,.8),0 0 35px rgba(255,215,120,.4)}
+button{margin-top:60px;padding:16px 42px;border-radius:40px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:18px;backdrop-filter:blur(8px);opacity:0;animation:f 2s 3s forwards;cursor:pointer}
+button:hover{box-shadow:0 0 20px rgba(216,178,76,.5);transform:translateY(-2px)}
+@keyframes f{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.glow{position:fixed;left:0;right:0;bottom:0;height:40%;background:linear-gradient(to top,rgba(48,81,163,.25),transparent)}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="glow"></div>
+<div class="overlay">
+<div class="small">HAPPY BIRTHDAY</div>
+<div class="big">RISHIT</div>
+<button onclick="location.href='#'">Click Here to Eat Cake</button>
+</div>
+<script>
+const cv=document.getElementById('c'),x=cv.getContext('2d');
+function rs(){cv.width=innerWidth;cv.height=innerHeight}rs();addEventListener('resize',rs);
+const stars=[...Array(500)].map(()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.8+.2,p:Math.random()*6,s:.01+Math.random()*.03}));
+let meteor={t:0};
+function draw(){
+x.clearRect(0,0,cv.width,cv.height);
+for(const a of stars){
+a.p+=a.s;
+let al=.2+(Math.sin(a.p)+1)/2*.8;
+x.fillStyle=`rgba(255,255,255,${al})`;
+x.beginPath();x.arc(a.x,a.y,a.r,0,7);x.fill();
+}
+meteor.t--;
+if(meteor.t<=0){meteor={x:Math.random()*cv.width*.8+100,y:-50,vx:-10,vy:8,t:500,l:0}}
+meteor.x+=meteor.vx;meteor.y+=meteor.vy;meteor.l++;
+x.strokeStyle='rgba(255,255,255,.9)';
+x.lineWidth=2;
+x.beginPath();x.moveTo(meteor.x,meteor.y);x.lineTo(meteor.x+90,meteor.y-72);x.stroke();
+requestAnimationFrame(draw);
+}
+draw();
+</script>
+</body>
+</html>
